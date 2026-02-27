@@ -73,7 +73,7 @@ class api {
         $enrol->get_welcome_email_contact(ENROL_SEND_EMAIL_FROM_COURSE_CONTACT, \context_course::instance($courseid));
     }
 
-    public function create_entity(entity $entity = null) {
+    public function create_entity(?entity $entity = null) {
         $this->entity = $entity;
     }
 } 
