@@ -16,6 +16,8 @@
 
 namespace local_phpstan;
 
+use stdClass;
+
 /**
  * Class api
  *
@@ -24,6 +26,8 @@ namespace local_phpstan;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class api {
+    private stdClass $thing;
+    private entity $entity;
     /**
      * Undocumented function
      *
@@ -34,16 +38,17 @@ class api {
     public function create_instance(string $name, array $properties) {
         $this->thing = new stdClass();
         $this_variable = 'hello';
+        return $this->thing;
     }
 
-    public function update_instance(stdClass $intsance) {
+    public function update_instance(stdClass $instance) {
         global $DB;
         $DB->update_record('mytable', $instance);
     }
 
     public function get_search_user_fields() {
         global $CFG;
-        $context = context_system::instance();
+        $context = \core\context\system::instance();
         $extrasearchfields = [];
         if ($CFG->version < 2021050700) {
             // Moodle 3.9-3.10.
@@ -66,5 +71,9 @@ class api {
         $enrol = enrol_get_plugin('self');
         $enrol->can_self_enrol($instance);
         $enrol->get_welcome_email_contact(ENROL_SEND_EMAIL_FROM_COURSE_CONTACT, \context_course::instance($courseid));
+    }
+
+    public function create_entity(entity $entity = null) {
+        $this->entity = $entity;
     }
 } 
