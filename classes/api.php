@@ -27,25 +27,31 @@ use stdClass;
  */
 class api {
     private stdClass $thing;
-    private entity $entity;
+    private ?entity $entity;
     /**
      * Undocumented function
      *
      * @param string $name
-     * @param object $properties
+     * @param array<string> $properties
      * @return stdClass
      */
-    public function create_instance(string $name, array $properties) {
+    public function create_instance(string $name, array $properties): stdClass {
         $this->thing = new stdClass();
-        $this_variable = 'hello';
+        $this->thing->name = $name;
+        $this->thing->properties = $properties;
         return $this->thing;
     }
 
-    public function update_instance(stdClass $instance) {
+    public function update_instance(stdClass $instance): void {
         global $DB;
         $DB->update_record('mytable', $instance);
     }
 
+    /**
+     * Gets some sql bits
+     *
+     * @return array<object, string[]>
+     */
     public function get_search_user_fields() {
         global $CFG;
         $context = \core\context\system::instance();
@@ -65,15 +71,17 @@ class api {
         return [$fields, $extrasearchfields];
     }
 
-    public function enrol_instance($courseid) {
+    public function enrol_instance(int $courseid): void {
         global $DB;
         $instance = $DB->get_record('enrol', ['enrol' => 'self', 'courseid' => $courseid]);
+        /** @var \enrol_self_plugin $enrol */
         $enrol = enrol_get_plugin('self');
         $enrol->can_self_enrol($instance);
         $enrol->get_welcome_email_contact(ENROL_SEND_EMAIL_FROM_COURSE_CONTACT, \context_course::instance($courseid));
     }
 
-    public function create_entity(?entity $entity = null) {
+    public function create_entity(?entity $entity = null): ?entity {
         $this->entity = $entity;
+        return $this->entity;
     }
 } 
