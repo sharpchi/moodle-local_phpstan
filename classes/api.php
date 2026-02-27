@@ -24,6 +24,7 @@ namespace local_phpstan;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class api {
+    private entity $entity;
     /**
      * Undocumented function
      *
@@ -66,5 +67,9 @@ class api {
         $enrol = enrol_get_plugin('self');
         $enrol->can_self_enrol($instance);
         $enrol->get_welcome_email_contact(ENROL_SEND_EMAIL_FROM_COURSE_CONTACT, \context_course::instance($courseid));
+    }
+
+    public function create_entity(entity $entity = null) {
+        $this->entity = $entity;
     }
 } 
